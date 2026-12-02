@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A simple rule-based career guidance expert system mini project." />
+  <title>PathFinder — Career Guidance Expert System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">P</span><span>pathfinder<span class="brand-dot">.</span></span></a>
+    <span class="top-label">EXPERT SYSTEM MINI PROJECT</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> RULE-BASED CAREER ADVISOR</div>
+        <h1>Find a direction<br>that <span>fits you.</span></h1>
+        <p>Answer a few simple questions about your interests and strengths. Our expert system uses a knowledge base and IF–THEN rules to suggest a suitable career path.</p>
+        <a class="hero-link" href="#advisor">Explore your career <span>↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="art-card card-main"><div class="spark">✦</div><div class="art-title">Your next<br>chapter.</div><div class="art-sub">START WITH WHAT YOU LOVE</div></div>
+        <div class="float-chip chip-a">✳ Creative thinking</div>
+        <div class="float-chip chip-b">↗ Future-ready skills</div>
+        <div class="float-chip chip-c">◎ Your interests</div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div><strong>06</strong><span>Career paths</span></div>
+      <div><strong>05</strong><span>Quick questions</span></div>
+      <div><strong>IF → THEN</strong><span>Rule-based logic</span></div>
+    </section>
+
+    <section class="advisor-section" id="advisor">
+      <div class="section-heading">
+        <div><div class="eyebrow dark">LET'S GET TO KNOW YOU</div><h2>Your career snapshot</h2></div>
+        <p>Choose the options that feel most like you. There are no right or wrong answers.</p>
+      </div>
+      <div class="advisor-layout">
+        <form id="careerForm" class="question-card">
+          <div class="form-top"><span class="step-label">YOUR PROFILE</span><span class="step-count">5 questions</span></div>
+          <div class="question">
+            <label for="interest">01 / What do you enjoy most?</label>
+            <select id="interest" required>
+              <option value="">Select your interest</option>
+              <option value="technology">Technology and computers</option>
+              <option value="science">Science and helping people</option>
+              <option value="business">Business, money and leadership</option>
+              <option value="creative">Art, design and creativity</option>
+              <option value="nature">Nature, farming and environment</option>
+              <option value="mechanical">Machines and fixing things</option>
+            </select>
+          </div>
+          <div class="question">
+            <label for="strength">02 / Which is your strongest skill?</label>
+            <select id="strength" required>
+              <option value="">Select a strength</option>
+              <option value="logical">Logical problem-solving</option>
+              <option value="communication">Communication and teamwork</option>
+              <option value="creative">Creative thinking</option>
+              <option value="practical">Practical / hands-on work</option>
+              <option value="analytical">Analysis and research</option>
+            </select>
+          </div>
+          <div class="question">
+            <label for="subject">03 / Which subject do you prefer?</label>
+            <select id="subject" required>
+              <option value="">Select a subject</option>
+              <option value="math">Mathematics</option>
+              <option value="biology">Biology</option>
+              <option value="commerce">Commerce / Economics</option>
+              <option value="arts">Arts / Design</option>
+              <option value="technical">Technical / Vocational</option>
+              <option value="environment">Agriculture / Geography</option>
+            </select>
+          </div>
+          <div class="question">
+            <label for="work">04 / What kind of work would you prefer?</label>
+            <select id="work" required>
+              <option value="">Select a work style</option>
+              <option value="desk">Computer-based work</option>
+              <option value="people">Working with people</option>
+              <option value="field">Outdoor / field work</option>
+              <option value="studio">Studio / creative work</option>
+              <option value="workshop">Workshop / practical work</option>
+            </select>
+          </div>
+          <div class="question">
+            <label for="priority">05 / What matters most in a career?</label>
+            <select id="priority" required>
+              <option value="">Select your priority</option>
+              <option value="innovation">Innovation and learning</option>
+              <option value="impact">Helping society</option>
+              <option value="growth">Business growth and independence</option>
+              <option value="expression">Creative expression</option>
+              <option value="stability">Practical skills and stability</option>
+            </select>
+          </div>
+          <button class="submit-btn" type="submit">Find my career match <span>↗</span></button>
+          <p class="form-note">This is an educational demo, not professional career counselling.</p>
+        </form>
+
+        <aside class="result-panel" id="resultPanel">
+          <div class="result-placeholder" id="placeholder">
+            <div class="placeholder-icon">✧</div>
+            <span class="step-label">YOUR RESULT WILL APPEAR HERE</span>
+            <h3>A clearer path<br>starts with you.</h3>
+            <p>Complete the five questions to receive a career suggestion with a short explanation.</p>
+            <div class="mini-progress"><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+          <div class="result-content hidden" id="resultContent" aria-live="polite">
+            <div class="result-top"><span class="step-label">YOUR SUGGESTED PATH</span><span class="match-tag">BEST MATCH</span></div>
+            <div class="result-icon" id="resultIcon">⌘</div>
+            <h3 id="careerTitle">Software Developer</h3>
+            <p id="careerDescription"></p>
+            <div class="reason-box"><span>WHY THIS MATCH?</span><p id="careerReason"></p></div>
+            <div class="next-step"><span>GOOD NEXT STEP</span><p id="careerNext"></p></div>
+            <button type="button" class="reset-btn" id="resetBtn">↺ Retake assessment</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="project-info" id="project">
+      <div class="section-heading">
+        <div><div class="eyebrow dark">PROJECT DOCUMENTATION</div><h2>Inside the expert system</h2></div>
+        <p>A small knowledge-based system that maps user responses to career recommendations using predefined rules.</p>
+      </div>
+      <div class="info-grid">
+        <article class="info-card wide">
+          <div class="info-number">01</div><h3>Problem statement</h3>
+          <p>Students often find it difficult to choose a career because they may not know how their interests, strengths and preferred work styles relate to different professions. The aim of this project is to design a simple rule-based expert system that collects a student's preferences and suggests a suitable career area.</p>
+        </article>
+        <article class="info-card">
+          <div class="info-number">02</div><h3>Knowledge base</h3>
+          <p>The knowledge base stores career areas and their characteristics.</p>
+          <ul><li>Technology — logic, maths, computers</li><li>Healthcare — biology, science, people</li><li>Business — commerce, leadership</li><li>Design — creativity, visual work</li><li>Agriculture — nature, field work</li><li>Engineering — machines, practical skills</li></ul>
+        </article>
+        <article class="info-card">
+          <div class="info-number">03</div><h3>Rule base</h3>
+          <p>The inference engine checks the answers and applies IF–THEN rules. It scores each career category and returns the highest-scoring match.</p>
+          <div class="rule"><b>IF</b> interest = technology OR subject = mathematics <b>THEN</b> increase Technology score.</div>
+          <div class="rule"><b>IF</b> interest = science OR subject = biology <b>THEN</b> increase Healthcare score.</div>
+          <div class="rule"><b>IF</b> interest = business OR subject = commerce <b>THEN</b> increase Business score.</div>
+          <div class="rule"><b>IF</b> interest = creative OR strength = creative <b>THEN</b> increase Design score.</div>
+          <div class="rule"><b>IF</b> interest = nature OR subject = environment <b>THEN</b> increase Agriculture score.</div>
+          <div class="rule"><b>IF</b> interest = mechanical OR strength = practical <b>THEN</b> increase Engineering score.</div>
+        </article>
+        <article class="info-card wide">
+          <div class="info-number">04</div><h3>System flowchart</h3>
+          <div class="flowchart">
+            <div class="flow-node start">START</div><div class="flow-arrow">↓</div>
+            <div class="flow-node">Collect student answers</div><div class="flow-arrow">↓</div>
+            <div class="flow-node">Match answers with IF–THEN rules</div><div class="flow-arrow">↓</div>
+            <div class="flow-node">Calculate career scores</div><div class="flow-arrow">↓</div>
+            <div class="flow-node decision">Select highest-scoring career</div><div class="flow-arrow">↓</div>
+            <div class="flow-node end">Display recommendation</div>
+          </div>
+        </article>
+        <article class="info-card">
+          <div class="info-number">05</div><h3>Sample inputs</h3>
+          <p><b>Example A</b></p><p>Interest: Technology<br>Strength: Logical problem-solving<br>Subject: Mathematics<br>Work: Computer-based<br>Priority: Innovation</p>
+          <p><b>Example B</b></p><p>Interest: Art and design<br>Strength: Creative thinking<br>Subject: Arts / Design<br>Work: Studio<br>Priority: Creative expression</p>
+        </article>
+        <article class="info-card">
+          <div class="info-number">06</div><h3>Expected outputs</h3>
+          <p><b>Example A → Software Developer</b><br>The student's interest in technology, logical skill and preference for mathematics support a technology career.</p>
+          <p><b>Example B → UI/UX Designer</b><br>The student's creative interest, visual subject and studio preference support a design career.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">P</span><span>pathfinder<span class="brand-dot">.</span></span></a><span>Career Guidance Expert System · Mini Project</span><span>Built with HTML, CSS & JavaScript</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
